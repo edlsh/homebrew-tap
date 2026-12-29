@@ -19,11 +19,6 @@ cask "bloodbar" do
   auto_updates true
   depends_on macos: :sonoma
 
-  # depends_on knows only major versions of macOS.
-  preflight do
-    raise "BloodBar needs macOS 14.4 or later." if MacOS.full_version < "14.4"
-  end
-
   app "BloodBar.app"
   binary "#{appdir}/BloodBar.app/Contents/MacOS/BloodBar", target: "bloodbar"
 
