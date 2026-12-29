@@ -1,0 +1,42 @@
+name: Test
+on:
+  push:
+    branches: [main]
+    paths: ['Casks/**', '.github/workflows/test.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install BloodBar (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: arm64, runner: macos-15 }
+          - { arch: x86_64, runner: macos-15-intel }
+    steps:
+      - name: Install it the way the README says
+        run: |
+          brew update --quiet
+          brew install --cask edlsh/tap/bloodbar
+      - name: Check the app and the command
+        run: |
+          app=/Applications/BloodBar.app
+          version=$(brew list --cask --versions bloodbar | awk '{print $2}')
+          [[ $(bloodbar --version) == "BloodBar $version" ]]
+          codesign --verify --deep --strict "$app"
+          spctl --assess --type execute --verbose "$app"
+          lipo "$app/Contents/MacOS/BloodBar" -verify_arch ${{ matrix.arch }}
+      - name: Check the cask
+        run: |
+          brew style edlsh/tap/bloodbar
+          brew audit --cask --online edlsh/tap/bloodbar
+      - name: Uninstall
+        run: |
+          brew uninstall --cask bloodbar
+          [[ ! -e /Applications/BloodBar.app ]]
