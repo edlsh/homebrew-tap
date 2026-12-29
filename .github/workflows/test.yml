@@ -33,6 +33,10 @@ jobs:
           spctl --assess --type execute --verbose "$app"
           lipo "$app/Contents/MacOS/BloodBar" -verify_arch ${{ matrix.arch }}
       - name: Check the cask
+        # The audit asks GitHub's API, which allows 60 requests an hour without a sign-in and counts all runners at one address
+        # together. The install above stays without a token, as for everyone else.
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           brew style edlsh/tap/bloodbar
           brew audit --cask --online edlsh/tap/bloodbar
