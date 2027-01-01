@@ -2,9 +2,9 @@
 cask "bloodbar" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.12.0"
-  sha256 arm:   "3e50e975054909f33529940d6246984949acf8041716e5a535efff2d953e06e9",
-         intel: "c80ec2dc002fc9f50bdf1dd8300b0bb7d076ef4f1949a9ff559c35ac50f09c75"
+  version "0.12.1"
+  sha256 arm:   "880b98ccd242c5b36d29dc6f9580ba140cfe446501cc1b65a5cd2396953ee727",
+         intel: "9bb81da555c5b616fd811a1f0e9b2734660ab1bf9614d6f5a9e25a3ec3a21378"
 
   url "https://github.com/edlsh/bloodbar/releases/download/v#{version}/BloodBar-#{version}-macos-#{arch}.zip"
   name "BloodBar"
